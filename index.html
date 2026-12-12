@@ -1,184 +1,388 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-
+<html lang="pt-BR" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="./src/imagens/Logo-link.jpg" type="image/x-icon">
-    <title>Larissa Silva - Desenvolvedora Frontend</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Larissa Silva · Desenvolvedora de Software | C# · .NET · SAP</title>
+  <meta name="description" content="Portfólio da Larissa Silva, desenvolvedora de software júnior na Invent Software: C#, .NET, SQL Server, SAP HANA e SAP Business One.">
+  <meta name="theme-color" content="#0b0a10">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.14.0/devicon.min.css" />
+  <!-- Open Graph (prévia ao compartilhar o link) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Larissa Silva · Desenvolvedora de Software">
+  <meta property="og:description" content="Desenvolvedora júnior na Invent Software: C#, .NET, SQL Server, SAP HANA e SAP Business One.">
+  <meta property="og:image" content="https://larissasilva04.github.io/Portifolio/assets/img/larissa.png">
+  <meta property="og:url" content="https://larissasilva04.github.io/Portifolio/">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
-        rel="stylesheet">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
 
+  <!-- Fontes: só os pesos usados, com display=swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-        <link rel="stylesheet" href="./src/css/reset.css">
-        <link rel="stylesheet" href="./src/css/estilos.css">
-        <link rel="stylesheet" href="./src/css/responsivo.css">
-        
+  <link rel="preload" as="image" href="./assets/img/larissa.png" fetchpriority="high">
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <!-- Evita "piscar" o tema errado antes do CSS carregar -->
+  <script>
+    (function () {
+      var t = localStorage.getItem('tema');
+      if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <script src="./assets/js/main.js" defer></script>
 </head>
 
 <body>
-    <header class="cabecalho">
-        <a href="#">
-            <h1 class="logo">LS</h1>
-        </a>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div class="progresso" aria-hidden="true"></div>
+  <div class="luz-cursor" aria-hidden="true"></div>
 
-        <nav class="menu">
-            <ul>
-                <li>
-                    <a href="#projetos">Meus Projetos</a>
-                </li>
-            </ul>
-        </nav>
-    </header>
-    <section class="home">
-        <div class="informacoes">
-            <h1>Olá! Sou Larissa Silva</h1>
-            <p>Uma Desenvolvedora Frontend em formação apaixonada por teconologia.</p>
-            <p>Estou em constante evolução, sempre me desafiando com novos projetos e buscando feedback na comunidade de
-                programação.🤩</p>
-            <p>Sou fã de filmes, séries e doramas. 🩷</p>
+  <!-- ===== Cabeçalho ===== -->
+  <header class="cabecalho">
+    <div class="container cabecalho__inner">
+      <a href="#inicio" class="logo" aria-label="Larissa Silva, voltar ao início">
+        <span class="logo__marca">LS</span>
+        <span class="logo__nome">Larissa Silva</span>
+      </a>
 
-            <ul class="redes-sociais"> 
-                <li>
-                    <a href="https://www.linkedin.com/in/larissa-silva-509958302/" title="Ir para o Linkedin"
-                        target="_blank">
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
-                </li>
+      <nav class="menu" id="menu" aria-label="Navegação principal">
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#stack">Stack</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#trajetoria">Trajetória</a></li>
+          <li><a href="#formacao">Formação</a></li>
+          <li><a href="#contato" class="menu__cta">Contato</a></li>
+        </ul>
+      </nav>
 
-                <li>
-                    <a href="https://wa.me/5544998556368" title="Enviar mensagem no WhatsApp" target="_blank">
-                        <i class="fab fa-whatsapp"></i>
-                    </a>
-                </li>
+      <div class="cabecalho__acoes">
+        <button class="botao-icone" id="tema" type="button" aria-label="Alternar tema claro/escuro">
+          <svg class="icone-sol" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="icone-lua" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="botao-icone menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-                <li>
-                    <a href="https://github.com/larissasilva04" title="Ir para o GitHub" target="_blank">
-                        <i class="fab fa-github"></i>
-                    </a>
-                </li>
+  <main id="conteudo">
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="inicio">
+      <div class="hero__fundo" aria-hidden="true">
+        <span class="blob blob--1"></span>
+        <span class="blob blob--2"></span>
+        <span class="grade"></span>
+      </div>
 
-                <li>
-                    <a href="https://www.instagram.com/lalafael/" title="Ir para o Instagram" target="_blank">
-                        <i class="fab fa-instagram"></i>
-                    </a>
-                </li>
-            </ul>
+      <div class="container hero__inner">
+        <div class="hero__texto">
+          <p class="selo revelar"><span class="selo__ponto"></span> Desenvolvedora Júnior na Invent Software</p>
 
+          <h1 class="hero__titulo revelar">
+            Olá, eu sou<br>
+            <span class="gradiente">Larissa Silva</span>
+          </h1>
+
+          <p class="hero__papel revelar" aria-live="polite">
+            <span class="hero__papel-fixo">Desenvolvedora</span>
+            <span class="digitando" id="digitando">C# &amp; .NET</span><span class="cursor" aria-hidden="true"></span>
+          </p>
+
+          <p class="hero__descricao revelar">
+            Desenvolvo e mantenho um add-on em C#/.NET para o <strong>SAP Business One</strong>,
+            com SQL Server e SAP HANA. Refatoração, investigação de bugs, otimização de queries
+            e code review fazem parte da minha rotina. 🩷
+          </p>
+
+          <div class="hero__botoes revelar">
+            <a href="#projetos" class="botao botao--primario">
+              Ver projetos
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#contato" class="botao botao--secundario">Vamos conversar</a>
+          </div>
+
+          <ul class="redes revelar" aria-label="Redes sociais">
+            <li><a href="https://www.linkedin.com/in/larissasilva-costa/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.93 1.3-1.93 2.64V21h-4V9.75Z"/></svg></a></li>
+            <li><a href="https://github.com/larissasilva04" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a></li>
+            <li><a href="https://wa.me/5544998556368" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.12-.27-.2-.57-.35ZM12.04 21.5h-.01a9.46 9.46 0 0 1-4.82-1.32l-.35-.2-3.58.93.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.47 9.48-9.47a9.4 9.4 0 0 1 6.7 2.78 9.4 9.4 0 0 1 2.77 6.7c0 5.22-4.25 9.46-9.47 9.46Zm8.06-17.53A11.33 11.33 0 0 0 12.04.63C5.76.63.65 5.74.65 12.02c0 2 .52 3.96 1.52 5.69L.55 23.6l6.04-1.58a11.36 11.36 0 0 0 5.44 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.33-8.05Z"/></svg></a></li>
+            <li><a href="mailto:ls8730084@gmail.com" aria-label="E-mail"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a href="https://www.instagram.com/lalafael/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a></li>
+          </ul>
         </div>
 
-        <div class="container-foto">
-            <div class="foto sombra-interna">
-                <img src="./src/imagens/Foto Larissa tentativa.png" alt="foto do portfólio da Larissa">
+        <div class="hero__foto revelar">
+          <div class="foto">
+            <div class="foto__anel" aria-hidden="true"></div>
+            <div class="foto__recorte">
+              <img src="./assets/img/larissa.png" alt="Foto da Larissa Silva sorrindo" width="432" height="473" fetchpriority="high">
             </div>
+          </div>
+          <span class="chip-flutuante chip-flutuante--1">💜 C# · .NET</span>
+          <span class="chip-flutuante chip-flutuante--2">🔷 SAP Business One</span>
+          <span class="chip-flutuante chip-flutuante--3">🗄️ SQL</span>
         </div>
-    </section>
-    <section class="projetos" id="projetos">
-        <h2 class="titulo">Meus Projetos</h2>
+      </div>
 
-        <div class="container-projetos">
-            <div class="projeto ativo">
-                <a href="https://larissasilva04.github.io/Site-Eletrica-Fonte-de-Energia/" target="_blank">
-                    <img src="./src/imagens/Logo Eletrica.png" alt="Projeto pessoal Site Serviços Eletricos" />
-                    <h3>Projeto 1</h3>
-
-                    <div class="informacoes-projeto">
-                        <p>Projeto feito usando HTML, CSS e JavaScript</p>
-                        <p>🔗 Ver no GitHub Pages</p>
-                    </div>
-                </a>
-            </div>
-
-            <div class="projeto ativo">
-                <a href="https://larissasilva04.github.io/Calculadora/" target="_blank">
-                    <img src="./src/imagens/Calculadora.jpg" alt="Projeto Calculadora" />
-                    <h3>Projeto 2</h3>
-                    <div class="informacoes-projeto">
-                        <p>Projeto feito usando HTML, CSS e JavaScript</p>
-                        <p>🔗 Ver no GitHub Pages</p>
-                    </div>
-                </a>
-            </div>
-
-            <div class="projeto ativo">
-                <a href="https://larissasilva04.github.io/Jogo-Ping-Pong/" target="_blank">
-                    <img src="./src/imagens/Jogo Ping Pong.jpg" alt="Projeto Dev Samurai, Jogo Ping Pong" />
-                    <h3>Projeto 3</h3>
-                    <div class="informacoes-projeto">
-                        <p>Projeto feito usando HTML, CSS e JavaScript</p>
-                        <p>🔗 Ver no GitHub Pages</p>
-                    </div>
-                </a>
-            </div>
-
-            <div class="projeto ativo">
-                <a href="https://larissasilva04.github.io/Jogo-Joken-Po/" target="_blank">
-                    <img src="./src/imagens/Jogo JokenPo.jpg" alt="Projeto Dev Samurai, Jogo Joken Po" />
-                    <h3>Projeto 4</h3>
-                    <div class="informacoes-projeto">
-                        <p>Projeto feito usando HTML, CSS e JavaScript</p>
-                        <p>🔗 Ver no GitHub Pages</p>
-                    </div>
-                </a>
-            </div>
-
-            <div class="projeto">
-                <a href="#" target="_blank">
-                    <img src="https://via.placeholder.com/515x700" alt="Capa do projeto" />
-                    <h3>Projeto 5</h3>
-                    <div class="informacoes-projeto">
-                        <p>Projeto feito usando HTML, CSS e JavaScript</p>
-                        <p>🔗 Ver no GitHub Pages</p>
-                    </div>
-                </a>
-            </div>
-
-            <div class="projeto">
-                <a href="#" target="_blank">
-                    <img src="https://via.placeholder.com/515x700" alt="Capa do projeto" />
-                    <h3>Projeto 6</h3>
-                    <div class="informacoes-projeto">
-                        <p>Projeto feito usando HTML, CSS e JavaScript</p>
-                        <p>🔗 Ver no GitHub Pages</p>
-                    </div>
-                </a>
-            </div>
-
-            <div class="projeto">
-                <a href="#" target="_blank">
-                    <img src="https://via.placeholder.com/515x700" alt="Capa do projeto" />
-                    <h3>Projeto 7</h3>
-                    <div class="informacoes-projeto">
-                        <p>Projeto feito usando HTML, CSS e JavaScript</p>
-                        <p>🔗 Ver no GitHub Pages</p>
-                    </div>
-                </a>
-            </div>
-
-            <div class="projeto">
-                <a href="#" target="_blank">
-                    <img src="https://via.placeholder.com/515x700" alt="Capa do projeto" />
-                    <h3>Projeto 8</h3>
-                    <div class="informacoes-projeto">
-                        <p>Projeto feito usando HTML, CSS e JavaScript</p>
-                        <p>🔗 Ver no GitHub Pages</p>
-                    </div>
-                </a>
-            </div>
-        </div>
-
-        <button class="btn-mostrar-projetos">Mostrar mais</button>
+      <a href="#sobre" class="rolar" aria-label="Rolar para a seção Sobre"><span></span></a>
     </section>
 
-    <script src="./src/js/index.js"></script>
+    <!-- ===== Faixa de tecnologias ===== -->
+    <div class="faixa" aria-hidden="true">
+      <div class="faixa__trilho">
+        <span>C#</span><span>✦</span><span>.NET Core</span><span>✦</span><span>SAP Business One</span><span>✦</span><span>SAP HANA</span><span>✦</span><span>SQL Server</span><span>✦</span><span>JavaScript</span><span>✦</span><span>React</span><span>✦</span><span>Git</span><span>✦</span><span>Azure DevOps</span><span>✦</span><span>Docker</span><span>✦</span>
+        <span>C#</span><span>✦</span><span>.NET Core</span><span>✦</span><span>SAP Business One</span><span>✦</span><span>SAP HANA</span><span>✦</span><span>SQL Server</span><span>✦</span><span>JavaScript</span><span>✦</span><span>React</span><span>✦</span><span>Git</span><span>✦</span><span>Azure DevOps</span><span>✦</span><span>Docker</span><span>✦</span>
+      </div>
+    </div>
 
+    <!-- ===== Sobre ===== -->
+    <section class="secao" id="sobre">
+      <div class="container">
+        <header class="secao__cabecalho revelar">
+          <p class="secao__rotulo">01 · Sobre mim</p>
+          <h2 class="secao__titulo">Código limpo, dados <span class="gradiente">confiáveis</span></h2>
+        </header>
+
+        <div class="bento">
+          <article class="cartao bento__bio revelar">
+            <h3>Quem sou eu</h3>
+            <p>
+              Sou <strong>Desenvolvedora de Software Júnior</strong> na Invent Software, com foco em
+              <strong>C#/.NET</strong> e <strong>SQL</strong>. Desenvolvo e mantenho um add-on para o
+              <strong>SAP Business One</strong> (DI API), integrando front-end e back-end com
+              <strong>SQL Server</strong> e <strong>SAP HANA</strong>, em um time Scrum.
+            </p>
+            <p>
+              Antes da tecnologia, construí uma carreira na contabilidade. Hoje esse olhar de negócio
+              me ajuda a entender as regras por trás de cada funcionalidade. Também conheço ASP.NET Web API,
+              React e TypeScript, e curso Engenharia de Software.
+            </p>
+          </article>
+
+          <article class="cartao bento__numero revelar">
+            <span class="numero" data-contar="30">0</span>
+            <p>itens no checklist de code review que criei para o time</p>
+          </article>
+
+          <article class="cartao bento__numero revelar">
+            <span class="numero" data-contar="3">0</span>
+            <p>projetos de IA desenvolvidos em equipe</p>
+          </article>
+
+          <article class="cartao bento__hobby revelar">
+            <span class="bento__emoji" aria-hidden="true">🤖</span>
+            <h3>IA no desenvolvimento</h3>
+            <p>Uso Claude CLI e Ollama no dia a dia e participo de projetos que levam IA para o fluxo do time.</p>
+          </article>
+
+          <article class="cartao bento__foco revelar">
+            <span class="bento__emoji" aria-hidden="true">🎬</span>
+            <h3>Fora do código</h3>
+            <p>Fã de filmes, séries e doramas. Boas histórias sempre inspiram. 🩷</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Stack ===== -->
+    <section class="secao" id="stack">
+      <div class="container">
+        <header class="secao__cabecalho revelar">
+          <p class="secao__rotulo">02 · Stack</p>
+          <h2 class="secao__titulo">Ferramentas que eu <span class="gradiente">uso</span></h2>
+        </header>
+
+        <div class="stack">
+          <div class="stack__grupo revelar">
+            <h3>Back-end &amp; SAP</h3>
+            <ul class="stack__lista">
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/csharp/csharp-original.svg" alt="" width="28" height="28" loading="lazy">C#</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/dotnetcore/dotnetcore-original.svg" alt="" width="28" height="28" loading="lazy">.NET / .NET Core</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/dot-net/dot-net-original.svg" alt="" width="28" height="28" loading="lazy">ASP.NET Web API</li>
+              <li><span class="selo-texto" aria-hidden="true">API</span>APIs REST</li>
+              <li><span class="selo-texto selo-texto--sap" aria-hidden="true">SAP</span>SAP B1 · DI API</li>
+              <li><span class="selo-texto selo-texto--sap" aria-hidden="true">SAP</span>Add-ons</li>
+            </ul>
+          </div>
+          <div class="stack__grupo revelar">
+            <h3>Banco de dados</h3>
+            <ul class="stack__lista">
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/microsoftsqlserver/microsoftsqlserver-original.svg" alt="" width="28" height="28" loading="lazy">SQL Server</li>
+              <li><span class="selo-texto selo-texto--sap" aria-hidden="true">SAP</span>SAP HANA</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" alt="" width="28" height="28" loading="lazy">MySQL</li>
+              <li><span class="selo-texto" aria-hidden="true">SQL</span>Stored procedures &amp; views</li>
+              <li><span class="selo-texto" aria-hidden="true">SQL</span>Otimização de queries</li>
+            </ul>
+          </div>
+          <div class="stack__grupo revelar">
+            <h3>Front-end</h3>
+            <ul class="stack__lista">
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" width="28" height="28" loading="lazy">React</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/typescript/typescript-original.svg" alt="" width="28" height="28" loading="lazy">TypeScript</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" width="28" height="28" loading="lazy">JavaScript</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" width="28" height="28" loading="lazy">HTML5</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" width="28" height="28" loading="lazy">CSS3</li>
+            </ul>
+          </div>
+          <div class="stack__grupo revelar">
+            <h3>Ferramentas, práticas &amp; IA</h3>
+            <ul class="stack__lista">
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="" width="28" height="28" loading="lazy">Git</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/gitlab/gitlab-original.svg" alt="" width="28" height="28" loading="lazy">GitLab</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/azuredevops/azuredevops-original.svg" alt="" width="28" height="28" loading="lazy">Azure DevOps</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="" width="28" height="28" loading="lazy">Docker</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/visualstudio/visualstudio-original.svg" alt="" width="28" height="28" loading="lazy">Visual Studio</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/dbeaver/dbeaver-original.svg" alt="" width="28" height="28" loading="lazy">DBeaver</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/jira/jira-original.svg" alt="" width="28" height="28" loading="lazy">Jira</li>
+              <li><span class="selo-texto" aria-hidden="true">⟳</span>Scrum &amp; code review</li>
+              <li><span class="selo-texto" aria-hidden="true">✓</span>Testes unitários</li>
+              <li><span class="selo-texto" aria-hidden="true">AI</span>Claude CLI &amp; Ollama</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Projetos ===== -->
+    <section class="secao" id="projetos">
+      <div class="container">
+        <header class="secao__cabecalho revelar">
+          <p class="secao__rotulo">03 · Projetos</p>
+          <h2 class="secao__titulo">Projetos em <span class="gradiente">destaque</span></h2>
+        </header>
+
+        <div class="filtros revelar" role="tablist" aria-label="Filtrar projetos">
+          <button class="filtro ativo" role="tab" aria-selected="true" data-filtro="todos">Todos</button>
+          <button class="filtro" role="tab" aria-selected="false" data-filtro="csharp">C# &amp; .NET</button>
+          <button class="filtro" role="tab" aria-selected="false" data-filtro="ia">IA</button>
+          <button class="filtro" role="tab" aria-selected="false" data-filtro="web">Web</button>
+          <button class="filtro" role="tab" aria-selected="false" data-filtro="jogos">Jogos</button>
+        </div>
+
+        <!-- Os cartões são gerados a partir da lista em assets/js/main.js -->
+        <div class="projetos" id="lista-projetos"></div>
+
+        <div class="experimentos revelar">
+          <h3>Mais experimentos</h3>
+          <ul>
+            <li><a href="https://larissasilva04.github.io/Cronometro/" target="_blank" rel="noopener">⏱️ Cronômetro</a></li>
+            <li><a href="https://larissasilva04.github.io/Lista-de-Tarefas/" target="_blank" rel="noopener">📝 Lista de tarefas</a></li>
+            <li><a href="https://larissasilva04.github.io/Login/" target="_blank" rel="noopener">🔐 Tela de login</a></li>
+            <li><a href="https://larissasilva04.github.io/Cadastro-Login/" target="_blank" rel="noopener">🪪 Cadastro &amp; login</a></li>
+            <li><a href="https://github.com/larissasilva04?tab=repositories" target="_blank" rel="noopener">Ver todos no GitHub →</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Trajetória ===== -->
+    <section class="secao" id="trajetoria">
+      <div class="container">
+        <header class="secao__cabecalho revelar">
+          <p class="secao__rotulo">04 · Trajetória</p>
+          <h2 class="secao__titulo">Minha <span class="gradiente">jornada</span> até aqui</h2>
+        </header>
+
+        <ol class="linha-tempo">
+          <li class="revelar">
+            <span class="linha-tempo__ano linha-tempo__ano--agora">Hoje</span>
+            <div class="cartao">
+              <p class="linha-tempo__local">Invent Software · Remoto · out. 2025 – atual</p>
+              <h3>Desenvolvedora de Software Júnior</h3>
+              <ul class="linha-tempo__lista">
+                <li>Desenvolvo e mantenho um add-on em C#/.NET para SAP Business One (DI API), integrando front-end e back-end com SQL Server e SAP HANA.</li>
+                <li>Concluí uma refatoração ampla de compatibilidade entre bancos, trocando a conversão automática de queries SQL Server → HANA por tratamentos explícitos para cada banco.</li>
+                <li>Implementei a ordenação de itens em telas de análise e na exportação para Excel.</li>
+                <li>Criei um checklist interativo de code review com 30 itens em 6 categorias para as revisões de merge requests.</li>
+                <li>Crio stored procedures e views, otimizo queries, escrevo testes unitários e investigo bugs, documentando a análise técnica.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="revelar">
+            <span class="linha-tempo__ano">2024</span>
+            <div class="cartao">
+              <p class="linha-tempo__local">Dev Samurai e projetos pessoais · 2024 – 2025</p>
+              <h3>Transição para a tecnologia</h3>
+              <p>Curso de Desenvolvedora Full Stack e projetos com HTML, CSS, JavaScript, React, TypeScript, C# e Python para construir a base em programação.</p>
+            </div>
+          </li>
+          <li class="revelar">
+            <span class="linha-tempo__ano">2016</span>
+            <div class="cartao">
+              <p class="linha-tempo__local">Experiência anterior · 2016 – 2026</p>
+              <h3>Carreira em contabilidade</h3>
+              <p>Gerente contábil na Alvo Contabilidade, liderando uma equipe de 6 pessoas, e depois consultora contábil na Conteles, Dimarp e Marmo Contábil. Daí vem meu olhar para regras de negócio, prazos e qualidade.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Formação ===== -->
+    <section class="secao" id="formacao">
+      <div class="container">
+        <header class="secao__cabecalho revelar">
+          <p class="secao__rotulo">05 · Formação</p>
+          <h2 class="secao__titulo">Sempre <span class="gradiente">estudando</span></h2>
+        </header>
+
+        <div class="formacao">
+          <article class="cartao revelar">
+            <p class="formacao__tipo">🎓 Graduação</p>
+            <ul class="formacao__lista">
+              <li><strong>Engenharia de Software</strong><br>Unicesumar · previsão 12/2028</li>
+              <li><strong>Ciências Contábeis</strong><br>UEM · concluído em 2022</li>
+            </ul>
+          </article>
+          <article class="cartao revelar">
+            <p class="formacao__tipo">📚 Cursos</p>
+            <ul class="formacao__lista">
+              <li><strong>Desenvolvedora Full Stack</strong><br>Dev Samurai · 2024</li>
+              <li><strong>Intensivão de Claude</strong><br>Hashtag Treinamentos · 2026</li>
+              <li><strong>Scrum: Planejamento e Gestão Ágil</strong><br>Unieducar · 2024</li>
+              <li><strong>JavaScript Básico e Introdução ao MySQL</strong><br>Dev Samurai e Udemy · 2024</li>
+            </ul>
+          </article>
+          <article class="cartao revelar">
+            <p class="formacao__tipo">🌎 Idiomas</p>
+            <ul class="formacao__lista">
+              <li><strong>Inglês intermediário</strong><br>Instituto de Línguas UEM e Kumon</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contato ===== -->
+    <section class="secao" id="contato">
+      <div class="container">
+        <div class="contato revelar">
+          <div class="contato__brilho" aria-hidden="true"></div>
+          <p class="secao__rotulo">06 · Contato</p>
+          <h2 class="contato__titulo">Vamos <span class="gradiente">conversar</span>?</h2>
+          <p class="contato__texto">Gosto de trocar ideias sobre C#, .NET, SAP Business One, bancos de dados e IA no desenvolvimento. Me chama!</p>
+          <div class="contato__botoes">
+            <a href="mailto:ls8730084@gmail.com" class="botao botao--primario">✉️ Enviar e-mail</a>
+            <a href="https://wa.me/5544998556368" class="botao botao--secundario" target="_blank" rel="noopener">💬 WhatsApp</a>
+            <a href="https://www.linkedin.com/in/larissasilva-costa/" class="botao botao--secundario" target="_blank" rel="noopener">Conectar no LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape__inner">
+      <p>© <span id="ano">2026</span> Larissa Silva · Feito com 🩷 e muito café</p>
+      <a href="#inicio" class="rodape__topo">Voltar ao topo ↑</a>
+    </div>
+  </footer>
 </body>
-
 </html>
